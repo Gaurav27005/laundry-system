@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "CleanTrack - Laundry Order Management API",
+    "description": "Complete API collection for the Mini Laundry Order Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001", "type": "string" },
+    { "key": "orderId", "value": "ORD-REPLACE", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health" }
+      }
+    },
+    {
+      "name": "Get Price List",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/prices" }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/dashboard" }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/orders" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Priya Sharma\",\n  \"phone\": \"9876543210\",\n  \"garments\": [\n    { \"name\": \"Saree\", \"quantity\": 2 },\n    { \"name\": \"Shirt\", \"quantity\": 3 },\n    { \"name\": \"Pants\", \"quantity\": 2 }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Order (with price override)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/orders" },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Rahul Mehta\",\n  \"phone\": \"9123456780\",\n  \"garments\": [\n    { \"name\": \"Suit\", \"quantity\": 1 },\n    { \"name\": \"Shirt\", \"quantity\": 5, \"priceOverride\": 45 }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/orders" }
+      }
+    },
+    {
+      "name": "Filter Orders by Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/orders?status=RECEIVED",
+          "query": [{ "key": "status", "value": "RECEIVED" }]
+        }
+      }
+    },
+    {
+      "name": "Search Orders by Name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/orders?search=priya",
+          "query": [{ "key": "search", "value": "priya" }]
+        }
+      }
+    },
+    {
+      "name": "Search Orders by Phone",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/orders?search=9876543210",
+          "query": [{ "key": "search", "value": "9876543210" }]
+        }
+      }
+    },
+    {
+      "name": "Filter Orders by Garment",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/orders?garment=saree",
+          "query": [{ "key": "garment", "value": "saree" }]
+        }
+      }
+    },
+    {
+      "name": "Combined Filter",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/orders?status=PROCESSING&garment=shirt",
+          "query": [
+            { "key": "status", "value": "PROCESSING" },
+            { "key": "garment", "value": "shirt" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Order",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/orders/{{orderId}}" }
+      }
+    },
+    {
+      "name": "Update Status → PROCESSING",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status" },
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"PROCESSING\"\n}" }
+      }
+    },
+    {
+      "name": "Update Status → READY",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status" },
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"READY\"\n}" }
+      }
+    },
+    {
+      "name": "Update Status → DELIVERED",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/orders/{{orderId}}/status" },
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"DELIVERED\"\n}" }
+      }
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/orders/{{orderId}}" }
+      }
+    }
+  ]
+}
